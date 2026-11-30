@@ -41,7 +41,7 @@ function App() {
   const [query, setQuery] = useState('')
   const [now, setNow] = useState(Date.now())
   const [quizQueue, setQuizQueue] = useState<string[]>([])
-  const theme = progress.theme ?? (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  const theme = progress.theme ?? 'light'
 
   useEffect(() => {
     if (blocked) return

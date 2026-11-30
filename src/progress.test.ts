@@ -38,6 +38,11 @@ describe('本地数据恢复', () => {
     expect(loadProgress({ getItem: key => key === STORAGE_KEY ? JSON.stringify(data) : null })).toEqual(data)
     expect(loadProgress({ getItem: () => null })).toEqual(emptyProgress())
   })
+  it('旧版进度没有跳过列表时迁移为空列表', () => {
+    const oldData = { questions: {}, readLessons: [] }
+    expect(loadProgress({ getItem: () => JSON.stringify(oldData) }).skippedLessons).toEqual([])
+    expect(() => loadProgress({ getItem: () => JSON.stringify({ ...oldData, skippedLessons: [1] }) })).toThrow()
+  })
   it('损坏数据明确报错，不默默当作空数据', () => {
     expect(() => loadProgress({ getItem: () => '{bad' })).toThrow()
     expect(() => loadProgress({ getItem: () => '{"questions":{"q":{}},"readLessons":[]}' })).toThrow()
@@ -50,15 +55,20 @@ describe('本地数据恢复', () => {
   })
 })
 describe('连续答题', () => {
-  it('按知识点顺序包含同主题的所有题目，并在末题结束', () => {
+  it('按等级比例安排同主题的题目，并跳过已标记内容', () => {
     const first = lessons.find(lesson => lesson.id === 'linux-ls')!
     const queue = topicQueue(lessons, questions, first)
     const related = questions.filter(question => question.lessonId === first.id)
-    expect(queue.slice(0, related.length)).toEqual(related.map(question => question.id))
+    expect(new Set(queue)).toEqual(new Set(questions.filter(question => lessons.some(item => item.topic === first.topic && item.id === question.lessonId)).map(question => question.id)))
+    expect(queue.slice(0, 10).map(id => lessons.find(item => item.id === questions.find(question => question.id === id)!.lessonId)!.importance))
+      .toEqual(['must', 'must', 'must', 'must', 'must', 'common', 'common', 'common', 'uncommon', 'rare'])
+    expect(related.every(question => queue.includes(question.id))).toBe(true)
     expect(nextInQueue(queue, queue[0])).toBe(queue[1])
     expect(nextInQueue(queue, queue[queue.length - 1])).toBeUndefined()
     expect(nextInQueue(queue, 'unknown')).toBeUndefined()
     expect(queue.every(id => lessons.find(lesson => lesson.id === questions.find(question => question.id === id)?.lessonId)?.topic === first.topic)).toBe(true)
+    const skipped = topicQueue(lessons, questions, first, ['linux-ls'])
+    expect(skipped).not.toContain(related[0].id)
   })
 })
 describe('课程和题目关联', () => {
@@ -70,6 +80,14 @@ describe('课程和题目关联', () => {
     expect(questions.every(question => lessons.some(lesson => lesson.id === question.lessonId))).toBe(true)
     for (const topic of topics) expect(lessons.some(item => item.topic === topic.id)).toBe(true)
     expect(questions.length).toBeGreaterThanOrEqual(120)
+    const pythonQuestions = questions.filter(question => lessons.find(lesson => lesson.id === question.lessonId)?.topic === 'python')
+    expect(pythonQuestions.length).toBeGreaterThanOrEqual(2000)
+    expect(new Set(pythonQuestions.map(question => question.prompt.trim())).size).toBe(pythonQuestions.length)
+    const booleanQuestion = pythonQuestions.find(question => question.prompt.includes('a = 1') && question.prompt.includes('b = 0') && question.prompt.includes('bool(a and b)'))!
+    expect(booleanQuestion.options[booleanQuestion.answer]).toBe('false')
+    const tupleQuestion = pythonQuestions.find(question => question.prompt.includes('元组') && question.prompt.includes('item-2-0'))!
+    expect(tupleQuestion.prompt).toContain('("item-2-0"')
+    expect(lessons.every(lesson => ['must', 'common', 'uncommon', 'rare'].includes(lesson.importance))).toBe(true)
     for (const question of questions) {
       expect(question.hint).toBeTruthy()
       expect(new Set(question.options).size).toBe(4)

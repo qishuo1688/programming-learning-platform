@@ -23,6 +23,9 @@
 .theme-dark .hero:after{border-color:#38533d;box-shadow:0 0 0 50px #294133,0 0 0 51px #38533d}
 .theme-dark .hero h2,.theme-dark .hero h2 span,.theme-dark .welcome h1 span{color:#b0d7b3}
 .theme-dark .hero-label,.theme-dark .review-banner-icon,.theme-dark .summary-icon,.theme-dark .info-icon{background:#38563e;color:#b0d7b3}
+.importance-tag{display:inline-flex;align-items:center;width:max-content;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;white-space:nowrap}.importance-must{background:#e8f4e8;color:#438453}.importance-common{background:#edf4fa;color:#5485ae}.importance-uncommon{background:#f7f1e4;color:#a48343}.importance-rare{background:#f1f1f1;color:#879087}.lesson-header .importance-tag{margin-top:12px}.lesson-skipped .row-main{opacity:.62}.study-ratio{font-size:11px;line-height:1.7;color:#829587;margin-top:13px}.lesson-action{flex-wrap:wrap}.skip-lesson-button{white-space:nowrap}
+.theme-dark .importance-must{background:#294533;color:#b0d7b3}.theme-dark .importance-common{background:#263c4d;color:#a7c8e5}.theme-dark .importance-uncommon{background:#4b4028;color:#e3c47e}.theme-dark .importance-rare{background:#333b35;color:#c0cbc2}
+@media(max-width:700px){.lesson-action{align-items:flex-start}.lesson-action>div{width:100%}.skip-lesson-button{font-size:10px;padding:9px}.importance-tag{font-size:9px;padding:4px 6px}.study-ratio{font-size:10px}}
 .theme-dark .art-window,.theme-dark .art-badge{background:#263b30;color:#e3ede6}
 .theme-dark .art-window-head{background:#203128;border-color:#38513f}
 .theme-dark .art-code{color:#d0dfd2}

@@ -1,8 +1,10 @@
 export type TopicId = 'linux' | 'docker' | 'python' | 'conda' | 'git'
+export type Importance = 'must' | 'common' | 'uncommon' | 'rare'
 
 export interface Lesson {
   id: string
   topic: TopicId
+  importance?: Importance
   chapter: string
   title: string
   summary: string
@@ -13,6 +15,8 @@ export interface Lesson {
   caution?: string
   source: string
 }
+
+export type RankedLesson = Lesson & { importance: Importance }
 
 export interface Question {
   id: string
@@ -38,5 +42,6 @@ export interface QuestionProgress {
 export interface Progress {
   questions: Record<string, QuestionProgress>
   readLessons: string[]
+  skippedLessons: string[]
   theme?: 'light' | 'dark'
 }

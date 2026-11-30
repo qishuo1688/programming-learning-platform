@@ -29,13 +29,14 @@ export function loadProgress(storage: Pick<Storage, 'getItem'>): Progress {
   if (!raw) return emptyProgress()
   const data: unknown = JSON.parse(raw)
   if (!data || typeof data !== 'object' || !('questions' in data) || !('readLessons' in data)) throw new Error('进度数据格式不正确')
-  const { questions, readLessons, skippedLessons = [], theme } = data as Progress
+  const { questions, readLessons, skippedLessons = [], theme, fontSize } = data as Progress
   if (!questions || typeof questions !== 'object' || Array.isArray(questions) || !Array.isArray(readLessons) || !readLessons.every(item => typeof item === 'string') || !Array.isArray(skippedLessons) || !skippedLessons.every(item => typeof item === 'string')) throw new Error('进度数据格式不正确')
   if (theme !== undefined && theme !== 'light' && theme !== 'dark') throw new Error('主题设置格式不正确')
+  if (fontSize !== undefined && fontSize !== 'normal' && fontSize !== 'large' && fontSize !== 'extra-large') throw new Error('字号设置格式不正确')
   for (const value of Object.values(questions)) {
     if (!value || !Number.isInteger(value.attempts) || value.attempts < 0 || !Number.isInteger(value.correct) || value.correct < 0 || !Number.isInteger(value.streak) || value.streak < 0 || !Number.isFinite(value.nextReview) || !Number.isFinite(value.lastAnswered) || typeof value.lastCorrect !== 'boolean' || typeof value.favorite !== 'boolean' || !Array.isArray(value.history) || !value.history.every(entry => entry && Number.isFinite(entry.at) && typeof entry.correct === 'boolean')) throw new Error('进度数据格式不正确')
   }
-  return theme ? { questions, readLessons, skippedLessons, theme } : { questions, readLessons, skippedLessons }
+  return { questions, readLessons, skippedLessons, ...(theme && { theme }), ...(fontSize && { fontSize }) }
 }
 
 export function reviewOrder(a: QuestionProgress, b: QuestionProgress, now: number): number {

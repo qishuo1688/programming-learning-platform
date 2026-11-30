@@ -6,7 +6,7 @@ import { lessons, questions, topics } from './content'
 import { emptyProgress, loadProgress, recordAnswer, reviewOrder, STORAGE_KEY } from './progress'
 import { nextInQueue, topicQueue } from './quiz'
 import { terminology } from './terminology'
-import type { Importance, Lesson, Progress, Question, QuestionProgress, RankedLesson, TopicId } from './types'
+import type { FontSize, Importance, Lesson, Progress, Question, QuestionProgress, RankedLesson, TopicId } from './types'
 
 hljs.registerLanguage('learning-shell', api => ({
   name: 'Shell',
@@ -27,6 +27,11 @@ const blankQuestion = (): QuestionProgress => ({ attempts: 0, correct: 0, streak
 const topicOf = (lesson: Lesson) => topics.find(topic => topic.id === lesson.topic)!
 const questionFor = (lessonId: string) => questions.find(question => question.lessonId === lessonId)!
 const formatDate = (time: number) => new Date(time).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+const fontSizes: { value: FontSize; label: string }[] = [
+  { value: 'normal', label: '标准' },
+  { value: 'large', label: '大' },
+  { value: 'extra-large', label: '特大' },
+]
 
 function App() {
   const [loaded] = useState(() => {
@@ -42,6 +47,8 @@ function App() {
   const [now, setNow] = useState(Date.now())
   const [quizQueue, setQuizQueue] = useState<string[]>([])
   const theme = progress.theme ?? 'dark'
+  const fontSize = progress.fontSize ?? 'normal'
+  const fontSizeIndex = fontSizes.findIndex(item => item.value === fontSize)
 
   useEffect(() => {
     if (blocked) return
@@ -110,7 +117,7 @@ function App() {
   const quizIndex = screen.kind === 'quiz' ? quizQueue.indexOf(screen.questionId) : -1
   const nextQuestionId = screen.kind === 'quiz' ? nextInQueue(quizQueue, screen.questionId) : undefined
 
-  return <div className={`app-shell theme-${theme}`}>
+  return <div className={`app-shell theme-${theme} font-${fontSize}`}>
     <aside className="sidebar">
       <button className="brand" onClick={() => goPage('home')} aria-label="码上学首页"><span className="brand-icon"><Code2 size={21}/></span><span>码上学<small>CODE & GROW</small></span></button>
       <div className="sidebar-label">学习空间</div>
@@ -120,7 +127,7 @@ function App() {
     </aside>
 
     <div className="main-wrap">
-      <header className="topbar"><div className="mobile-brand"><span className="brand-icon"><Code2 size={19}/></span><b>码上学</b></div><div className="top-greeting">你好，学习者 <span>✳</span></div><div className="top-right"><span className="top-pill"><Flame size={15}/> 一起保持学习</span><button className="avatar theme-toggle" onClick={() => setProgress(prev => ({ ...prev, theme: theme === 'light' ? 'dark' : 'light' }))} aria-label={theme === 'light' ? '切换到暗黑模式' : '切换到明亮模式'} title={theme === 'light' ? '切换到暗黑模式' : '切换到明亮模式'}>{theme === 'light' ? <Moon size={18}/> : <Sun size={18}/>}</button><button className="avatar" onClick={() => goPage('profile')} aria-label="我的学习"><UserRound size={18}/></button></div></header>
+      <header className="topbar"><div className="mobile-brand"><span className="brand-icon"><Code2 size={19}/></span><b>码上学</b></div><div className="top-greeting">你好，学习者 <span>✳</span></div><div className="top-right"><span className="top-pill"><Flame size={15}/> 一起保持学习</span><button className="font-size-button" onClick={() => setProgress(prev => ({ ...prev, fontSize: fontSizes[(fontSizeIndex + 1) % fontSizes.length].value }))} aria-label={`字体大小：${fontSizes[fontSizeIndex].label}，点击切换`} title="切换字体大小">字号: {fontSizes[fontSizeIndex].label}</button><button className="avatar theme-toggle" onClick={() => setProgress(prev => ({ ...prev, theme: theme === 'light' ? 'dark' : 'light' }))} aria-label={theme === 'light' ? '切换到暗黑模式' : '切换到明亮模式'} title={theme === 'light' ? '切换到暗黑模式' : '切换到明亮模式'}>{theme === 'light' ? <Moon size={18}/> : <Sun size={18}/>}</button><button className="avatar" onClick={() => goPage('profile')} aria-label="我的学习"><UserRound size={18}/></button></div></header>
       {storageError && <div className="storage-alert" role="alert">{storageError} {blocked && <button onClick={() => { if (window.confirm('这会覆盖无法读取的本地进度，确定重新开始吗？')) { setProgress(emptyProgress()); setBlocked(false) } }}>清空并重新开始</button>}</div>}
       <main className="content">
         {screen.kind === 'main' && page === 'home' && <>

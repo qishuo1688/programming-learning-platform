@@ -1,5 +1,6 @@
 export type TopicId = 'linux' | 'docker' | 'python' | 'conda' | 'git'
 export type Importance = 'must' | 'common' | 'uncommon' | 'rare'
+export type FontSize = 'normal' | 'large' | 'extra-large'
 
 export interface Lesson {
   id: string
@@ -44,4 +45,5 @@ export interface Progress {
   readLessons: string[]
   skippedLessons: string[]
   theme?: 'light' | 'dark'
+  fontSize?: FontSize
 }

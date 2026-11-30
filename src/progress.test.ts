@@ -53,6 +53,14 @@ describe('本地数据恢复', () => {
     expect(loadProgress({ getItem: () => JSON.stringify(emptyProgress()) }).theme).toBeUndefined()
     expect(() => loadProgress({ getItem: () => JSON.stringify({ ...data, theme: 'invalid' }) })).toThrow()
   })
+  it('字号设置随进度恢复，旧记录仍可读取', () => {
+    for (const fontSize of ['normal', 'large', 'extra-large'] as const) {
+      const data = { ...emptyProgress(), theme: 'dark' as const, fontSize }
+      expect(loadProgress({ getItem: () => JSON.stringify(data) })).toEqual(data)
+    }
+    expect(loadProgress({ getItem: () => JSON.stringify(emptyProgress()) }).fontSize).toBeUndefined()
+    expect(() => loadProgress({ getItem: () => JSON.stringify({ ...emptyProgress(), fontSize: 'invalid' }) })).toThrow()
+  })
 })
 describe('连续答题', () => {
   it('按等级比例安排同主题的题目，并跳过已标记内容', () => {

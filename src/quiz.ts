@@ -7,12 +7,28 @@ const studyRatio: { importance: Importance; count: number }[] = [
   { importance: 'rare', count: 1 },
 ]
 
-export function topicQueue(lessons: RankedLesson[], questions: Question[], lesson: RankedLesson, skippedLessons: string[] = []): string[] {
+function shuffle<T>(values: T[], random: () => number): T[] {
+  const shuffled = [...values]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const target = Math.floor(random() * (index + 1))
+    ;[shuffled[index], shuffled[target]] = [shuffled[target], shuffled[index]]
+  }
+  return shuffled
+}
+
+export function topicQueue(
+  lessons: RankedLesson[],
+  questions: Question[],
+  lesson: RankedLesson,
+  skippedLessons: string[] = [],
+  random: () => number = Math.random,
+): string[] {
   const levels = new Map<Importance, string[]>(studyRatio.map(({ importance }) => [importance, []]))
   const topicLessons = lessons.filter(item => item.topic === lesson.topic && !skippedLessons.includes(item.id))
   for (const item of topicLessons) {
     levels.get(item.importance)!.push(...questions.filter(question => question.lessonId === item.id).map(question => question.id))
   }
+  for (const [importance, ids] of levels) levels.set(importance, shuffle(ids, random))
 
   const queue: string[] = []
   while (studyRatio.some(({ importance }) => levels.get(importance)!.length > 0)) {

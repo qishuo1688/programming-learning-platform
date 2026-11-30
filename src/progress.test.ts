@@ -70,6 +70,17 @@ describe('连续答题', () => {
     const skipped = topicQueue(lessons, questions, first, ['linux-ls'])
     expect(skipped).not.toContain(related[0].id)
   })
+  it('每个等级内随机排列，同时排除已跳过知识点', () => {
+    const first = lessons.find(lesson => lesson.id === 'linux-ls')!
+    const forward = topicQueue(lessons, questions, first, [], () => 0)
+    const reverse = topicQueue(lessons, questions, first, [], () => 0.999999)
+    expect(forward).not.toEqual(reverse)
+    expect(new Set(forward).size).toBe(forward.length)
+    expect(forward.slice(0, 10).map(id => lessons.find(lesson => lesson.id === questions.find(question => question.id === id)!.lessonId)!.importance))
+      .toEqual(['must', 'must', 'must', 'must', 'must', 'common', 'common', 'common', 'uncommon', 'rare'])
+    const skippedLessons = lessons.filter(lesson => lesson.topic === first.topic).map(lesson => lesson.id)
+    expect(topicQueue(lessons, questions, first, skippedLessons)).toEqual([])
+  })
 })
 describe('课程和题目关联', () => {
   it('每个主题有课程，每个课程有有效的单选题和逐项解析', () => {

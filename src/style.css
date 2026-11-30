@@ -54,3 +54,79 @@
   .learning-card pre{max-width:100%;font-size:12px;overscroll-behavior-x:contain}
   .content{min-width:0}
 }
+
+.theme-dark{background:#101522;color:#e6e9f2}
+.theme-dark :focus-visible{outline-color:#a78bfa}
+.theme-dark .sidebar,.theme-dark .topbar,.theme-dark .mobile-nav{background:#151a29;border-color:#292f42}
+.theme-dark .stat,.theme-dark .topic-card,.theme-dark .topic-progress,.theme-dark .lesson-list,.theme-dark .lesson-row,.theme-dark .review-row,.theme-dark .learning-card,.theme-dark .quiz-card,.theme-dark .info-card,.theme-dark .empty,.theme-dark .search-box,.theme-dark .option,.theme-dark .favorite-button,.theme-dark .secondary-button{background:#1b2132;border-color:#30374c;color:#d9deeb}
+.theme-dark .brand,.theme-dark .mobile-brand,.theme-dark .row-main strong,.theme-dark .topic-card,.theme-dark .empty h3,.theme-dark .stat-top strong,.theme-dark .hero h2,.theme-dark .hero h2 span,.theme-dark .welcome h1 span{color:#e6e9f2}
+.theme-dark .brand-icon,.theme-dark .primary-button{background:#7658d6;color:#fff}
+.theme-dark .primary-button:hover{background:#6344c5}
+.theme-dark .primary-button:disabled{background:#3a3b4e;color:#8f93a8}
+.theme-dark .desktop-nav button:hover,.theme-dark .desktop-nav button.active,.theme-dark .avatar,.theme-dark .topic-arrow,.theme-dark .option-letter{background:#302a49;color:#c9b8ff}
+.theme-dark .sidebar-note,.theme-dark .review-banner,.theme-dark .review-summary,.theme-dark .lesson-action,.theme-dark .hero{background:#211f35;border-color:#3a3456}
+.theme-dark .hero:after{border-color:#3a3456;box-shadow:0 0 0 50px #24223a,0 0 0 51px #3a3456}
+.theme-dark .hero-label,.theme-dark .review-banner-icon,.theme-dark .summary-icon,.theme-dark .info-icon{background:#393052;color:#c9b8ff}
+.theme-dark .live-dot,.theme-dark .welcome-date span,.theme-dark .eyebrow span{color:#b9a2ff}
+.theme-dark .live-dot{background:#a78bfa}
+.theme-dark .hero h2 span,.theme-dark .welcome h1 span,.theme-dark .section-heading h2 span{color:#b9a2ff}
+.theme-dark .hero-copy p,.theme-dark .welcome p,.theme-dark .page-header p,.theme-dark .quiz-top p,.theme-dark .topic-header p,.theme-dark .lesson-header p,.theme-dark .section-heading p,.theme-dark .topic-card p,.theme-dark .row-main small,.theme-dark .parameter-list p,.theme-dark .example-explanation,.theme-dark .answer-panel p,.theme-dark .info-card p,.theme-dark .review-summary p,.theme-dark .study-ratio,.theme-dark .scope-note{color:#aab3c5}
+.theme-dark .hero-art .art-window,.theme-dark .hero-art .art-badge{background:#29253d;color:#e6e9f2}
+.theme-dark .art-window-head{background:#211f34;border-color:#3c3653}
+.theme-dark .art-code{color:#d4d0e7}
+.theme-dark .art-code em{color:#7d7893}
+.theme-dark .art-code span,.theme-dark .art-cursor{color:#b9a2ff}
+.theme-dark .art-code b{color:#f0bb86}
+.theme-dark .art-stars,.theme-dark .art-circle{color:#b9a2ff}
+.theme-dark .green,.theme-dark .importance-must{background:#302a49;color:#c9b8ff}
+.theme-dark .blue,.theme-dark .importance-common{background:#26364b;color:#a9c8ef}
+.theme-dark .yellow,.theme-dark .importance-uncommon{background:#493c2e;color:#efc98e}
+.theme-dark .teal{background:#26394b;color:#a8cee9}
+.theme-dark .orange{background:#49312e;color:#edb4a5}
+.theme-dark .importance-rare{background:#303547;color:#c0c6d6}
+.theme-dark .topic-card-bottom,.theme-dark .parameter-list>div,.theme-dark .source,.theme-dark .answer-panel,.theme-dark .card-progress{border-color:#30374c}
+.theme-dark .card-progress,.theme-dark .progress-track{background:#2b3043}
+.theme-dark .card-progress span,.theme-dark .progress-track span{background:#9b83f1}
+.theme-dark .topic-card-main{color:inherit}
+.theme-dark .topic-card-main:hover{background:#22283b}
+.theme-dark .topic-start-button{background:#7658d6;color:#fff}
+.theme-dark .topic-start-button:hover{background:#6344c5}
+.theme-dark .lesson-row:hover,.theme-dark .review-row:hover,.theme-dark .option:hover{background:#242a3e}
+.theme-dark .option.selected,.theme-dark .option.correct{background:#302a49;border-color:#9479ec;color:#ded4ff}
+.theme-dark .option.incorrect{background:#49312e;border-color:#b97470;color:#f4c8bd}
+.theme-dark .answer-correct,.theme-dark .parameter-list code,.theme-dark a,.theme-dark .answer-panel p b,.theme-dark .next-review,.theme-dark .text-button,.theme-dark .back-button,.theme-dark .read-label{color:#b9a2ff}
+.theme-dark .answer-incorrect{color:#edaaa0}
+.theme-dark .hint-content,.theme-dark .caution{background:#493c2e;border-color:#65523b;color:#efc98e}
+.theme-dark .favorite-button.is-favorite,.theme-dark .status-tag.due{background:#493c2e;border-color:#65523b;color:#efc98e}
+.theme-dark .status-tag{background:#303547;color:#c0c6d6}
+.theme-dark .review-banner button{color:#b9a2ff}
+.theme-dark .search-box input{color:#e6e9f2}
+.theme-dark .search-box input::placeholder{color:#838da3}
+.theme-dark .topic-arrow{background:#302a49;color:#c9b8ff}
+.theme-dark .chapter-heading>span,.theme-dark .heading-number{color:#b9a2ff}
+.theme-dark .learning-card pre,.theme-dark .answer-reference pre{background:#171c2a;color:#ddd9ee}
+.theme-dark .answer-reference{background:#20263a}
+.theme-dark .answer-reference .parameter-list>div{border-color:#30374c}
+.theme-dark .storage-alert{background:#493c2e;color:#efc98e}
+.theme-dark .storage-alert button{color:#f5d9a8}
+.theme-dark .topic-card{padding:0}
+.topic-card-main{display:block;width:100%;padding:17px 15px 0;text-align:left;background:transparent;color:inherit;border-radius:11px 11px 0 0}
+.topic-card-main:hover{background:#f9fbf8}
+.topic-card-main:focus-visible{outline-offset:-3px}
+.topic-start-button{width:calc(100% - 30px);min-height:37px;margin:0 15px 13px;padding:8px 10px;gap:8px;border-radius:8px;font-size:11px}
+.topic-header-copy{flex:1}
+.topic-header .topic-start-button{width:auto;margin:0 0 0 auto;min-width:116px}
+.theme-dark .topic-header .topic-start-button{background:#7658d6}
+.theme-dark .topic-header .topic-start-button:hover{background:#6344c5}
+.theme-dark .top-greeting,.theme-dark .top-pill,.theme-dark .welcome-date,.theme-dark .topic-card-bottom,.theme-dark .sidebar-footer,.theme-dark .sidebar-note p,.theme-dark .sidebar-note>span:last-child{color:#aab3c5}
+.theme-dark .top-greeting span,.theme-dark .sidebar-footer span{color:#b9a2ff}
+.theme-dark .sidebar-note{color:#d5caff}
+.theme-dark .mobile-nav button{color:#aab3c5}
+.theme-dark .mobile-nav button.active{color:#b9a2ff}
+@media(max-width:700px){
+  .topic-card-main{padding:15px 13px 0}
+  .topic-start-button{width:calc(100% - 26px);margin:0 13px 12px}
+  .topic-header{flex-wrap:wrap}
+  .topic-header-copy{min-width:calc(100% - 90px)}
+  .topic-header .topic-start-button{margin:10px 0 0;width:100%}
+}
